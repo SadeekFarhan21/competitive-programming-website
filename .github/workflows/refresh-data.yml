@@ -1,9 +1,15 @@
+# Refreshes every judge at once. No schedule: the per-platform workflows
+# (refresh-codeforces.yml, …) run hourly. This one backs the site's
+# "Refresh now" button and one-time backfills.
 name: Refresh submission data
 
 on:
-  schedule:
-    - cron: "0 * * * *" # refresh every hour
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Paginate the entire history (one-time backfill)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,39 +20,8 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          package-manager-cache: false
-      - name: Install dependencies
-        run: corepack pnpm install --frozen-lockfile
-      - name: Refresh data
-        env:
-          # Handles are GitHub repository variables (Settings → Secrets and
-          # variables → Actions → Variables); cookies are repository secrets.
-          CODEFORCES_HANDLE: ${{ vars.CODEFORCES_HANDLE }}
-          ATCODER_HANDLE: ${{ vars.ATCODER_HANDLE }}
-          LEETCODE_HANDLE: ${{ vars.LEETCODE_HANDLE }}
-          CODECHEF_HANDLE: ${{ vars.CODECHEF_HANDLE }}
-          KATTIS_USERNAME: ${{ vars.KATTIS_USERNAME }}
-          CODECHEF_API_URL: ${{ vars.CODECHEF_API_URL }}
-          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
-          CSES_SESSION: ${{ secrets.CSES_SESSION }}
-          KATTIS_COOKIE: ${{ secrets.KATTIS_COOKIE }}
-          UVA_USERNAME: ${{ secrets.UVA_USERNAME }}
-          UVA_USER_ID: ${{ secrets.UVA_USER_ID }}
-          REFRESH_CSES: ${{ github.event_name == 'workflow_dispatch' }}
-        run: corepack pnpm refresh
-      - name: Mark solved starred problems
-        run: corepack pnpm starred:solved
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/submissions.json data/starred.json data/starred.csv data/kattis-titles.json
-          git diff --cached --quiet || git commit -m "chore: refresh submission data"
-          git pull --rebase origin main
-          git push
+    uses: ./.github/workflows/refresh-platform.yml
+    with:
+      platforms: ""
+      full: ${{ inputs.full == true }}
+    secrets: inherit
