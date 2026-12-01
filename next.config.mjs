@@ -4,6 +4,12 @@ import path from "node:path";
 const nextConfig = {
   // A lockfile in a parent directory otherwise makes Next guess the wrong workspace root.
   outputFileTracingRoot: path.dirname(new URL(import.meta.url).pathname),
+  // The training pages read coach plans from disk when they revalidate, so
+  // ship the plan files with those functions.
+  outputFileTracingIncludes: {
+    "/week": ["./content/plans/**/*"],
+    "/day": ["./content/plans/**/*"],
+  },
   // The CP4/CP5 list used to live at /starred.
   async redirects() {
     return [
