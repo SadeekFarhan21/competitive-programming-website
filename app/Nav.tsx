@@ -1,5 +1,6 @@
 const links = [
   { href: "/", label: "Activity" },
+  { href: "/week", label: "Week" },
   { href: "/unsolved", label: "Unsolved" },
   { href: "/halim-book", label: "Halim Book" },
   { href: "/youkn0wwho", label: "YouKn0wWho" },
