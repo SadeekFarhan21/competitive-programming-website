@@ -47,21 +47,34 @@ export function parseCodeforcesProblem(problem: string): { contestId: number; in
   return { contestId: Number(match[1]), index: match[2].toUpperCase() };
 }
 
-let problemMetaPromise: Promise<Map<string, CodeforcesProblemMeta>> | null = null;
+// The problemset payload is too large for Next's fetch cache to rely on, so keep
+// it in memory with a TTL. After expiry the next request refetches; if that fails
+// the stale copy is served rather than dropping ratings and tags.
+const PROBLEM_META_TTL_MS = 6 * 60 * 60 * 1000;
+let problemMetaCache: { at: number; meta: Promise<Map<string, CodeforcesProblemMeta>> } | null = null;
 
 export async function getCodeforcesProblemMeta(): Promise<Map<string, CodeforcesProblemMeta>> {
-  if (!problemMetaPromise) {
-    problemMetaPromise = fetchCodeforcesProblemMeta().catch((error) => {
-      problemMetaPromise = null;
-      throw error;
-    });
+  const cached = problemMetaCache;
+  if (cached && Date.now() - cached.at < PROBLEM_META_TTL_MS) return cached.meta;
+
+  const meta = fetchCodeforcesProblemMeta();
+  const entry = { at: Date.now(), meta };
+  problemMetaCache = entry;
+  try {
+    return await meta;
+  } catch (error) {
+    if (problemMetaCache === entry) problemMetaCache = null;
+    if (cached) {
+      problemMetaCache = { at: Date.now() - PROBLEM_META_TTL_MS + 5 * 60 * 1000, meta: cached.meta };
+      return cached.meta;
+    }
+    throw error;
   }
-  return problemMetaPromise;
 }
 
 async function fetchCodeforcesProblemMeta(): Promise<Map<string, CodeforcesProblemMeta>> {
   const response = await fetch("https://codeforces.com/api/problemset.problems", {
-    next: { revalidate: 86_400 },
+    cache: "no-store",
   });
   if (!response.ok) throw new Error(`Codeforces problemset HTTP ${response.status}`);
   const body = (await response.json()) as ProblemsetResponse;
