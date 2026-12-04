@@ -14,8 +14,10 @@ import {
   shiftWeek,
   WEEK_TIME_ZONE,
 } from "../../lib/week";
+import { getWeeklyCoachSection } from "../../lib/weekly-content";
 import WeekBars from "./WeekBars";
 import WeekProblemLists from "./WeekProblemLists";
+import CoachSection from "./CoachSection";
 
 export const metadata: Metadata = {
   title: "Weekly Practice",
@@ -154,6 +156,7 @@ export default async function WeekPage({ searchParams }: { searchParams: SearchP
   const stats = computeWeekStats(subs, monday, cfMeta);
   const previous = computeWeekStats(subs, prevMonday, cfMeta);
   const delta: WeekComparison = weekComparisonDelta(stats, previous);
+  const coach = getWeeklyCoachSection(monday, subs);
 
   return (
     <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6">
@@ -188,6 +191,8 @@ export default async function WeekPage({ searchParams }: { searchParams: SearchP
           Next →
         </a>
       </div>
+
+      {coach ? <div className="mb-8"><CoachSection content={coach} /></div> : null}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard

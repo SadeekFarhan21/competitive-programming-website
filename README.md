@@ -125,14 +125,71 @@ All of them call the reusable `refresh-platform.yml` and share one concurrency
 group, so only one commits at a time and the data files never race. Every workflow
 accepts a `full` input for a one-time backfill of the whole history.
 
+## Weekly coach content
+
+The `/week` page can show the Sunday problem set, progress blurb, and coaching
+notes for a given week. Each week is one JSON file in `content/weekly/`, named
+by that week's Monday in `America/New_York`:
+
+```text
+content/weekly/2026-11-30.json
+```
+
+To publish a new week, commit a single file (a coach bot can open a PR with just
+that addition). The page picks it up automatically and marks each problem
+**Solved**, **Attempted**, or **Not started** by matching against
+`data/submissions.json` (and the live Supabase merge when configured).
+
+### File format
+
+```json
+{
+  "week": "2026-11-30",
+  "example": false,
+  "title": "Week of Nov 30",
+  "summary": "Short progress update shown above the problem list.",
+  "notes": "Longer coaching notes.\nNewlines are preserved.",
+  "problems": [
+    {
+      "platform": "Codeforces",
+      "problem": "1515B - Phoenix and Puzzle",
+      "id": "1515B",
+      "url": "https://codeforces.com/problemset/problem/1515/B",
+      "rating": 1000,
+      "topic": "math / geometry"
+    }
+  ]
+}
+```
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `week` | yes | Monday date `YYYY-MM-DD`; must match the filename |
+| `example` | no | When `true`, the page shows an **Example** badge |
+| `title` | no | Heading for the coach section |
+| `summary` | no | One-paragraph progress update |
+| `notes` | no | Coaching notes (plain text; `\n` kept) |
+| `problems` | no | Assigned set for the week |
+| `problems[].platform` | yes | `Codeforces`, `AtCoder`, `LeetCode`, `CodeChef`, `CSES`, `Kattis`, `UVA`, or `SPOJ` |
+| `problems[].problem` | yes | Display name; also used for submission matching |
+| `problems[].id` | no | Extra match key (e.g. `1515B`, `abc272_c`) |
+| `problems[].url` | no | Problem link; inferred when omitted when possible |
+| `problems[].rating` | no | Rating band, letter, or Easy/Medium/Hard |
+| `problems[].topic` | no | Topic / tag label |
+
+An example seed file lives at `content/weekly/2026-11-30.json` with
+`"example": true`.
+
 ## Structure
 
 - `app/Heatmap.tsx` — activity heatmap and platform/mode controls
 - `app/RecentFeed.tsx` — recent submissions with platform and verdict filters
+- `app/week/` — weekly practice progress page at `/week`
+- `content/weekly/` — coach bot weekly sets and notes (one JSON file per Monday)
 - `app/api/heatmap/route.ts` — local heatmap data endpoint
 - `app/api/submissions/route.ts` — local recent-submission endpoint
 - `app/submissions.json/route.ts` — full AI-friendly submission export at `/submissions.json`
-- `app/halim-book/` — starred CP4/CP5 problems (Steven Halim) with solved marks; exports at `/halim-book.json`, `/halim-book.csv`, and `/halim-book.txt`
+- `app/halim-book/` — starred Competitive Programming 4/5 problems (Steven Halim) with solved marks; exports at `/halim-book.json`, `/halim-book.csv`, and `/halim-book.txt`
 - `app/youkn0wwho/` — YouKn0wWho's topic list with solved marks; exports at `/youkn0wwho.json`, `/youkn0wwho.csv`, and `/youkn0wwho.txt`
 - `app/atcoder-topicwise/` — AtCoder problems by topic from [AtCoder Categories](https://atcoder-categories.github.io) with solved marks; exports at `/atcoder-topicwise.json`, `/atcoder-topicwise.csv`, and `/atcoder-topicwise.txt`
 - `scripts/mark-halim-book-solved.mjs` — flags solved Halim book problems from the submission data
@@ -141,6 +198,7 @@ accepts a `full` input for a one-time backfill of the whole history.
 - `scripts/build-atcoder-topicwise.mjs` — builds `data/atcoder-topicwise.json` from the synced source and flags solved problems
 - `lib/config.ts` — handles and identity read from environment variables
 - `lib/leetcode.ts` — authenticated/public LeetCode GraphQL client
+- `lib/weekly-content.ts` — loads `content/weekly/*.json` and matches coach problems to submissions
 - `scripts/refresh-data.mjs` — platform data refresh script
 - `data/leetcode-problems.csv` — local LeetCode number, canonical title, and URL catalog used by the Halim and YouKn0wWho generators
 - `data/submissions.json` — bundled submission history

@@ -1,0 +1,40 @@
+{
+  "week": "2026-11-30",
+  "example": true,
+  "title": "Example Sunday set",
+  "summary": "Example coach post for the current week. Replace this file with a real weekly set when the coach bot opens its next PR.",
+  "notes": "Focus on constructive proofs and a light greedy warm-up.\nUpsolve anything left open before next Sunday's set.\n\nThis entry is labeled example=true so it is obvious on the site that it is sample content, not a live assignment.",
+  "problems": [
+    {
+      "platform": "Codeforces",
+      "problem": "1515B - Phoenix and Puzzle",
+      "id": "1515B",
+      "url": "https://codeforces.com/problemset/problem/1515/B",
+      "rating": 1000,
+      "topic": "math / geometry"
+    },
+    {
+      "platform": "Codeforces",
+      "problem": "1669A - Division?",
+      "id": "1669A",
+      "url": "https://codeforces.com/problemset/problem/1669/A",
+      "rating": 800,
+      "topic": "implementation"
+    },
+    {
+      "platform": "LeetCode",
+      "problem": "Counting Bits",
+      "url": "https://leetcode.com/problems/counting-bits/",
+      "rating": "Easy",
+      "topic": "bit manipulation"
+    },
+    {
+      "platform": "AtCoder",
+      "problem": "abc272_c",
+      "id": "abc272_c",
+      "url": "https://atcoder.jp/contests/abc272/tasks/abc272_c",
+      "rating": "C",
+      "topic": "parity / greedy"
+    }
+  ]
+}
