@@ -3,7 +3,7 @@ import {
   PLATFORM_LABELS,
   standardVerdict,
   verdictColor,
-} from "../RecentFeed";
+} from "../../lib/judge-display";
 import type { WeekProblem } from "../../lib/week-stats";
 
 function formatWhen(epoch: number): string {

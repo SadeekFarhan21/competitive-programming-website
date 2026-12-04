@@ -1,20 +1,5 @@
+import { PLATFORM_COLORS, PLATFORM_LABELS } from "../../lib/judge-display";
 import type { CoachProblemStatus, WeeklyCoachSection } from "../../lib/weekly-content";
-
-const PLATFORM_LABELS: Record<string, string> = {
-  SPOJ: "Sphere",
-  UVA: "Online Judge",
-};
-
-const PLATFORM_COLORS: Record<string, string> = {
-  Codeforces: "text-red-400",
-  AtCoder: "text-sky-400",
-  LeetCode: "text-amber-400",
-  CodeChef: "text-orange-300",
-  SPOJ: "text-pink-400",
-  CSES: "text-lime-400",
-  Kattis: "text-violet-400",
-  UVA: "text-blue-400",
-};
 
 const STATUS_STYLE: Record<CoachProblemStatus, string> = {
   solved: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
