@@ -8,7 +8,7 @@
     "refresh:local": "node scripts/refresh-local.mjs",
     "supabase:sync": "node scripts/sync-supabase.mjs",
     "halim:solved": "node scripts/mark-halim-book-solved.mjs",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs",
     "youkn0wwho:build": "node scripts/build-youkn0wwho.mjs",
     "atcoder-topicwise:sync": "node scripts/sync-atcoder-topicwise.mjs",
     "atcoder-topicwise:build": "node scripts/build-atcoder-topicwise.mjs",
