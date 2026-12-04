@@ -96,6 +96,71 @@ history instead when a valid `LEETCODE_SESSION` is set. SPOJ entries are maintai
 manually in `data/spoj-manual.json` because its public submission page blocks
 automated refreshes.
 
+## Coach plans
+
+The **Week** page (`/week`, or `/week/<YYYY-MM-DD>` for another week) and the day
+page (`/day`, or `/day/<YYYY-MM-DD>`) show a coach's training plans next to the
+progress computed from the submission data. Adding a plan means committing one
+Markdown file; nothing else needs to change.
+
+| Plan | Path | Date in the file name |
+| --- | --- | --- |
+| Weekly | `content/plans/weekly/<YYYY-MM-DD>.md` | The **Monday** of the week |
+| Daily | `content/plans/daily/<YYYY-MM-DD>.md` | That day |
+
+Weeks run Monday through Sunday and days are calendar days in **America/New_York**,
+both for plan dates and for grouping submissions. A `/week/<date>` link for any
+day redirects to that week's Monday.
+
+Each file is YAML frontmatter followed by a free-form Markdown body (the notes):
+
+```markdown
+---
+title: Disjoint Set Union week          # required in practice; shown as the plan heading
+focus: DSU and connected components     # short string
+hours: 8                                # planned hours (number)
+problems:                               # optional list, shown in this order
+  - name: 277A - Learning Languages     # display name
+    url: https://codeforces.com/problemset/problem/277/A
+    platform: Codeforces                # Codeforces, AtCoder, LeetCode, CodeChef, CSES, Kattis, UVA, SPOJ
+    rating: 1400                        # numeric rating, or use `difficulty`
+    topic: DSU                          # free text; comma-separate several
+    why: Union people through shared languages   # optional
+  - name: Number of Provinces
+    url: https://leetcode.com/problems/number-of-provinces/
+    platform: LeetCode
+    difficulty: Medium                  # text difficulty (LeetCode-style), or a number
+    topic: DSU
+  - name: Distinct Numbers
+    platform: CSES
+    id: 1621                            # platform + id also works when there is no URL
+---
+
+Notes in Markdown: goals, reminders, links. Raw HTML is shown as text.
+```
+
+Field notes:
+
+- Only `title` is really expected; every other field is optional. A missing
+  `platform` is inferred from the URL.
+- Each planned problem shows a live status: **solved** (with the date of the first
+  accepted submission, marked "solved earlier" if that was before the plan's
+  period), **attempted** (submissions but no accepted verdict yet), or **not started**.
+  Problems are matched to submissions by URL (any URL shape the judge uses, such as
+  Codeforces `/contest/…` or `/problemset/…`), then by `platform` + `id`, then by
+  `platform` + `name` (for example `1515B - …` for Codeforces, `abc481_b` for
+  AtCoder, or the exact title for CSES, Kattis and LeetCode).
+- Ratings and topics on the page come from the judges where available (the
+  Codeforces API, LeetCode, and AtCoder Problems estimates from the AtCoder
+  Topicwise list); the plan's `rating`/`difficulty`/`topic` fill in the rest.
+- A file that fails to parse doesn't break the build: the page shows the error
+  in place of that plan. Unusable fields are listed under the plan as skipped.
+- Pages regenerate at most once a minute, so a committed plan appears on the
+  next deploy, and submission progress updates within a minute.
+
+The files titled "Example: …" are placeholders showing the format; delete or
+replace them once real plans exist.
+
 ## Build and deploy
 
 ```bash
@@ -128,6 +193,8 @@ accepts a `full` input for a one-time backfill of the whole history.
 ## Structure
 
 - `app/Heatmap.tsx` — activity heatmap and platform/mode controls
+- `app/week/`, `app/day/`, `app/training/` — weekly and daily training pages (coach plans plus progress); logic in `lib/training.ts`, `lib/plans.ts`, `lib/problem-key.ts`, `lib/problem-meta.ts`, and `lib/week.ts`
+- `content/plans/` — coach plan files (see [Coach plans](#coach-plans))
 - `app/RecentFeed.tsx` — recent submissions with platform and verdict filters
 - `app/api/heatmap/route.ts` — local heatmap data endpoint
 - `app/api/submissions/route.ts` — local recent-submission endpoint
