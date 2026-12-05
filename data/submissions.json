@@ -27851,5 +27851,35 @@
     "language": "C++23 (GCC 14-64, msys2)",
     "runtimeMs": 62,
     "memoryBytes": 121651200
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796414692,
+    "problem": "217A - Ice Skating",
+    "verdict": "COMPILATION_ERROR",
+    "ac": false,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 0,
+    "memoryBytes": 0
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796414768,
+    "problem": "217A - Ice Skating",
+    "verdict": "WRONG_ANSWER",
+    "ac": false,
+    "language": "Python 3",
+    "runtimeMs": 156,
+    "memoryBytes": 0
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796414834,
+    "problem": "217A - Ice Skating",
+    "verdict": "OK",
+    "ac": true,
+    "language": "Python 3",
+    "runtimeMs": 124,
+    "memoryBytes": 0
   }
 ]
