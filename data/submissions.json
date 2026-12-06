@@ -27881,5 +27881,25 @@
     "language": "Python 3",
     "runtimeMs": 124,
     "memoryBytes": 0
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796503630,
+    "problem": "500A - New Year Transportation",
+    "verdict": "WRONG_ANSWER",
+    "ac": false,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 46,
+    "memoryBytes": 0
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796503964,
+    "problem": "500A - New Year Transportation",
+    "verdict": "OK",
+    "ac": true,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 78,
+    "memoryBytes": 0
   }
 ]
