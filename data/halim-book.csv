@@ -628,7 +628,7 @@ walrusweights,walrusweights,"3.5i, DP level 2",backtracking with memoization,570
 lc0547,Number of Provinces,"4.2a, Finding CCs",count number of CCs; leetcode-75,0,4.0,true,https://leetcode.com/problems/number-of-provinces/
 reachableroads,reachableroads,"4.2a, Finding CCs",report number of CC-1,892,2.1,true,https://open.kattis.com/problems/reachableroads
 securitybadge,securitybadge,"4.2a, Finding CCs",reachability test; clever idea to compress ids,129,7.6,false,https://open.kattis.com/problems/securitybadge
-terraces,terraces,"4.2a, Finding CCs","group cells with similar height together; if it cannot flow to any other component with lower height, add the size of th...",339,3.6,false,https://open.kattis.com/problems/terraces
+terraces,terraces,"4.2a, Finding CCs","group cells with similar height together; if it cannot flow to any other component with lower height, add the size of th...",339,3.6,true,https://open.kattis.com/problems/terraces
 wheresmyinternet,wheresmyinternet,"4.2a, Finding CCs",check connectivity to vertex 1,1716,3.7,true,https://open.kattis.com/problems/wheresmyinternet
 00352,Fetching from uHunt,"4.2b, Flood Fill, Easier",count number of CCs; see UVa 00572,,0.0,true,https://onlinejudge.org/external/3/352.pdf
 11953,Fetching from uHunt,"4.2b, Flood Fill, Easier",interesting twist of flood fill problem,,0.0,false,https://onlinejudge.org/external/119/11953.pdf
@@ -711,7 +711,7 @@ lc2596,Check Knight Tour Configuration,"4.4c, Knight Moves, BFS",standard knight
 01112,Fetching from uHunt,"4.4e, SSSP, Dijkstra, Easier",LA 2425 - SouthwesternEurope01; SDSP,,0.0,false,https://onlinejudge.org/external/11/1112.pdf
 13127,Fetching from uHunt,"4.4e, SSSP, Dijkstra, Easier",Dijkstra's from multiple sources,,0.0,false,https://onlinejudge.org/external/131/13127.pdf
 flowerytrails,flowerytrails,"4.4e, SSSP, Dijkstra, Easier",Dijkstra's; record predecessor graph as there can be multiple shortest paths; also available at UVa 12878 - Flowery Trai...,305,3.9,false,https://open.kattis.com/problems/flowerytrails
-shortestpath1,shortestpath1,"4.4e, SSSP, Dijkstra, Easier",very standard Dijkstra's problem,1470,3.5,false,https://open.kattis.com/problems/shortestpath1
+shortestpath1,shortestpath1,"4.4e, SSSP, Dijkstra, Easier",very standard Dijkstra's problem,1470,3.5,true,https://open.kattis.com/problems/shortestpath1
 shortestpath2,shortestpath2,"4.4e, SSSP, Dijkstra, Easier",Dijkstra's with modification; edges only available periodically; be careful with P = 0 case,423,3.9,false,https://open.kattis.com/problems/shortestpath2
 texassummers,texassummers,"4.4e, SSSP, Dijkstra, Easier",Dijkstra's; complete weighted graph; print path,97,4.0,false,https://open.kattis.com/problems/texassummers
 00589,Fetching from uHunt,"4.4g, SSSP, Dijkstra, Harder",weighted SSSP: move box from s to t + unweighted SSSP: move player to correct position to push the box,,0.0,false,https://onlinejudge.org/external/5/589.pdf
@@ -731,7 +731,7 @@ xyzzy,xyzzy,"4.4h, SSSP, Bellman-Ford",check 'positive' cycle; check connectedne
 00821,Fetching from uHunt,"4.5a, APSP, Standard",LA 5221 - WorldFinals Orlando00; one of the easiest ICPC WorldFinals problem,,0.0,false,https://onlinejudge.org/external/8/821.pdf
 01247,Fetching from uHunt,"4.5a, APSP, Standard",LA 4524 - Hsinchu09; Floyd-Warshall with modification: prefer shortest path with less intermediate vertices,,0.0,false,https://onlinejudge.org/external/12/1247.pdf
 10354,Fetching from uHunt,"4.5a, APSP, Standard",find and remove edges involved in boss's shortest paths; re-run shortest paths from home to market,,0.0,false,https://onlinejudge.org/external/103/10354.pdf
-allpairspath,allpairspath,"4.5a, APSP, Standard",basic Floyd-Warshall; tricky negative cycle checks,772,5.5,false,https://open.kattis.com/problems/allpairspath
+allpairspath,allpairspath,"4.5a, APSP, Standard",basic Floyd-Warshall; tricky negative cycle checks,772,5.5,true,https://open.kattis.com/problems/allpairspath
 importspaghetti,importspaghetti,"4.5a, APSP, Standard",smallest cycle; print path by breaking the self-loop into i - other vertex j - i,292,5.1,false,https://open.kattis.com/problems/importspaghetti
 lc1334,Find the City With the Smallest Number of Neighbors at a Threshold Distance,"4.5a, APSP, Standard",get APSP information using Floyd-Warshall; compute reachability; get the answer,0,4.0,false,https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/
 transportationplanning,transportationplanning,"4.5a, APSP, Standard","APSP; FW; for each unused edge, use it and see how much distance is reduced; get minimum; O(n^4)",65,3.9,false,https://open.kattis.com/problems/transportationplanning
