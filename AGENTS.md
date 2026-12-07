@@ -10,10 +10,12 @@
 
 Ideas live in Supabase (the `ideas` table, one list per site) and go through
 the ideas API on algo.farhansadeek.com. An agent posts one like this, with the
-passcode from the `IDEAS_PASSCODE` environment variable (ask Farhan if it isn't
-set; never write the passcode into a file, commit or page):
+passcode from `IDEAS_PASSCODE` in `.env` at the repo root (copied from
+`.env.example`; ask Farhan if it's missing or still the placeholder). Never
+write the passcode into a committed file, a commit message or a page.
 
 ```sh
+set -a; . ./.env; set +a
 curl -sS https://algo.farhansadeek.com/api/ideas \
   -H 'Content-Type: application/json' \
   -d "{\"site\": \"algo\", \"title\": \"Short title\", \"body\": \"What it is and why it's worth doing. Links are fine.\", \"author\": \"Claude\", \"passcode\": \"$IDEAS_PASSCODE\"}"
