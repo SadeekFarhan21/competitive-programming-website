@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
-import AgentBoardPage from "../AgentBoardPage";
+import Nav from "../Nav";
+import IdeaForm from "./IdeaForm";
 
 export const metadata: Metadata = {
-  title: "New",
-  description: "What my agents made, found or changed on this site, newest first.",
+  title: "New idea",
+  description: "Add an idea for this site.",
 };
 
-// Built from agents/new.md on each deploy
-export const dynamic = "force-static";
-
-export default function NewPage() {
+export default function NewIdeaPage() {
   return (
-    <AgentBoardPage
-      board="new"
-      title="New"
-      intro="What my agents made, found or changed, newest first"
-    />
+    <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6">
+      <Nav current="/new" />
+      <header className="mb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">New idea</h1>
+        <p className="mt-1 text-sm text-neutral-400">
+          Saved ideas show up on{" "}
+          <a href="/ideas" className="text-neutral-100 underline decoration-white/30 underline-offset-4">
+            Ideas
+          </a>
+          .
+        </p>
+      </header>
+      <IdeaForm site="algo" />
+    </main>
   );
 }

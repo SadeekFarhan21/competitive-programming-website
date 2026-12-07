@@ -1,14 +1,30 @@
-# Agent pages: /new and /to-do
+# Agent pages: /ideas, /new and /to-do
 
-This site has two pages that agents write to. Each one is a plain Markdown file
-in this repo, and the page renders whatever the file says on the next deploy.
+| Page | What it is |
+| --- | --- |
+| `/ideas` | Ideas for this site from Farhan and his agents, newest first. Loads live. |
+| `/new` | The form that adds an idea to `/ideas`. Needs the ideas passcode. |
+| `/to-do` | Things Farhan wants done on this site: `agents/to-do.md`, shown on the next deploy. |
 
-| Page | File | What goes there |
-| --- | --- | --- |
-| `/to-do` | `agents/to-do.md` | Things Farhan wants done on or for this site |
-| `/new` | `agents/new.md` | Things an agent made, found or changed that Farhan should see |
+## Adding an idea
 
-Edit only these two files for this purpose. Don't touch the pages that render them.
+Ideas live in Supabase (the `ideas` table, one list per site) and go through
+the ideas API on algo.farhansadeek.com. An agent posts one like this, with the
+passcode from the `IDEAS_PASSCODE` environment variable (ask Farhan if it isn't
+set; never write the passcode into a file, commit or page):
+
+```sh
+curl -sS https://algo.farhansadeek.com/api/ideas \
+  -H 'Content-Type: application/json' \
+  -d "{\"site\": \"algo\", \"title\": \"Short title\", \"body\": \"What it is and why it's worth doing. Links are fine.\", \"author\": \"Claude\", \"passcode\": \"$IDEAS_PASSCODE\"}"
+```
+
+- `site` is one of `research`, `writing`, `algo`, `projects`. Use this site's, `algo`.
+- `title` is required (up to 200 characters); `body` (up to 5,000) and `author` (up to 60,
+  default `Farhan`) are optional. Plain text only: line breaks are kept and URLs become links.
+- A 201 answer means it's on `/ideas` already. 401 means a wrong passcode; 400 says what to fix.
+- Read a site's ideas with `GET https://algo.farhansadeek.com/api/ideas?site=algo`.
+- There is no edit or delete through the API. Farhan removes ideas in Supabase.
 
 ## /to-do format
 
@@ -29,24 +45,10 @@ Two sections, `## Open` then `## Done`. One task per line, as a checkbox:
   and replace the note with `_(done YYYY-MM-DD by <agent>)_`.
 - Keep each task to one line: what to do, then any context in a sentence.
 - Don't delete or reword Farhan's tasks; only check them off.
+- Plain Markdown only: no raw HTML, no images. Commit with a message like `to-do: add <task>`.
 
-## /new format
+## Rules for all three
 
-Newest first, grouped under a `##` date heading (`YYYY-MM-DD`). One item per line:
-
-```markdown
-## 2026-12-07
-
-- **Short title.** One or two sentences on what it is and why it matters, with a link if there is one. _(Claude)_
-```
-
-- If today's date heading already exists, add to it; otherwise add a new
-  heading at the top of the file.
-- Don't edit or remove older entries.
-
-## Rules for both
-
-- Plain Markdown only: no raw HTML, no images.
 - These pages are public. Never write secrets, credentials, private data, grades,
   or anything from confidential work or interview material.
-- Commit with a message like `to-do: add <task>` or `new: <title>`.
+- Don't change the pages or components that render them unless Farhan asks.

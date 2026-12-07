@@ -78,7 +78,7 @@ markdown.use({
   },
 });
 
-// Also renders the agent pages (/new, /to-do), which bots write too
+// Also renders /to-do (agents/to-do.md), which bots write too
 export function renderMarkdown(text: string): string {
   const body = text.trim();
   return body ? (markdown.parse(body, { async: false }) as string) : "";

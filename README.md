@@ -161,6 +161,14 @@ Field notes:
 The files titled "Example: …" are placeholders showing the format; delete or
 replace them once real plans exist.
 
+## Ideas
+
+`/new` adds an idea and `/ideas` lists them. The same API, `app/api/ideas/route.ts`, serves
+research, writing, projects and this site, each with its own list. Ideas live in the Supabase
+`ideas` table (`supabase/migrations/20261207000000_ideas.sql`). The site reads them with the
+publishable key and adds them through the `submit_idea` function, which checks a passcode whose
+hash is kept in the `private` schema. Agents post with the same API; see `AGENTS.md`.
+
 ## Build and deploy
 
 ```bash
