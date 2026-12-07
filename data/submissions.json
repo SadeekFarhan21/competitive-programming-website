@@ -27901,5 +27901,41 @@
     "language": "C++23 (GCC 14-64, msys2)",
     "runtimeMs": 78,
     "memoryBytes": 0
+  },
+  {
+    "platform": "Kattis",
+    "id": "20981580",
+    "epoch": 1796578047,
+    "problem": "Terraces",
+    "url": "https://open.kattis.com/problems/terraces",
+    "verdict": "Accepted",
+    "ac": true,
+    "language": "C++",
+    "runtimeMs": 10,
+    "memoryBytes": null
+  },
+  {
+    "platform": "Kattis",
+    "id": "20982371",
+    "epoch": 1796592865,
+    "problem": "All Pairs Shortest Path",
+    "url": "https://open.kattis.com/problems/allpairspath",
+    "verdict": "Accepted",
+    "ac": true,
+    "language": "C++",
+    "runtimeMs": 20,
+    "memoryBytes": null
+  },
+  {
+    "platform": "Kattis",
+    "id": "20982989",
+    "epoch": 1796605330,
+    "problem": "Single source shortest path, non-negative weights",
+    "url": "https://open.kattis.com/problems/shortestpath1",
+    "verdict": "Accepted",
+    "ac": true,
+    "language": "C++",
+    "runtimeMs": 80,
+    "memoryBytes": null
   }
 ]
