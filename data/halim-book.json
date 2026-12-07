@@ -8187,7 +8187,7 @@
     "dacu": 339,
     "points": 3.6,
     "cp5": false,
-    "solved": false
+    "solved": true
   },
   {
     "judge": "Kattis",
@@ -9266,7 +9266,7 @@
     "dacu": 1470,
     "points": 3.5,
     "cp5": false,
-    "solved": false
+    "solved": true
   },
   {
     "judge": "Kattis",
@@ -9526,7 +9526,7 @@
     "dacu": 772,
     "points": 5.5,
     "cp5": false,
-    "solved": false
+    "solved": true
   },
   {
     "judge": "Kattis",

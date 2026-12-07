@@ -27535,6 +27535,59 @@
     "memoryBytes": null
   },
   {
+    "platform": "Codeforces",
+    "epoch": 1796580363,
+    "problem": "977E - Cyclic Components",
+    "verdict": "MEMORY_LIMIT_EXCEEDED",
+    "ac": false,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 1343,
+    "memoryBytes": 268390400
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796580440,
+    "problem": "977E - Cyclic Components",
+    "verdict": "OK",
+    "ac": true,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 218,
+    "memoryBytes": 6963200
+  },
+  {
+    "platform": "CSES",
+    "problemId": "1672",
+    "epoch": 1796589078,
+    "problem": "Shortest Routes II",
+    "verdict": "REJECTED",
+    "ac": false,
+    "language": "C++",
+    "runtimeMs": null,
+    "memoryBytes": null
+  },
+  {
+    "platform": "CSES",
+    "problemId": "1672",
+    "epoch": 1796589869,
+    "problem": "Shortest Routes II",
+    "verdict": "REJECTED",
+    "ac": false,
+    "language": "C++",
+    "runtimeMs": null,
+    "memoryBytes": null
+  },
+  {
+    "platform": "CSES",
+    "problemId": "1672",
+    "epoch": 1796589934,
+    "problem": "Shortest Routes II",
+    "verdict": "ACCEPTED",
+    "ac": true,
+    "language": "C++",
+    "runtimeMs": null,
+    "memoryBytes": null
+  },
+  {
     "platform": "Kattis",
     "id": "20982371",
     "epoch": 1796592865,
