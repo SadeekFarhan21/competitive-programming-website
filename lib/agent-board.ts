@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderMarkdown } from "./plans";
 
-// The agent pages: agents/new.md and agents/to-do.md, written by agents and
-// rendered at build time. See AGENTS.md for the format.
+// The to-do page: agents/to-do.md, written by agents and rendered at build
+// time. See AGENTS.md for the format.
 
-export type AgentBoard = "new" | "to-do";
+export type AgentBoard = "to-do";
 
 export function agentBoardFile(board: AgentBoard): string {
   return `agents/${board}.md`;

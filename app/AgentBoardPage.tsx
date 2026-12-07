@@ -1,7 +1,7 @@
 import Nav from "./Nav";
 import { agentBoardFile, readAgentBoard, type AgentBoard } from "../lib/agent-board";
 
-// Shared by /new and /to-do. Task checkboxes are GFM task lists from the file.
+// Renders /to-do. Task checkboxes are GFM task lists from the file.
 const BOARD_CLASS =
   "max-w-3xl text-sm leading-relaxed text-neutral-300 [&_a]:text-neutral-100 [&_a]:underline [&_a]:decoration-white/30 [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-white/5 [&_code]:px-1 [&_code]:text-[0.85em] [&_em]:text-neutral-500 [&_h2]:mt-8 [&_h2]:border-b [&_h2]:border-neutral-800 [&_h2]:pb-2 [&_h2]:font-semibold [&_h2]:text-white [&_h3]:mt-4 [&_h3]:font-medium [&_h3]:text-white [&_li]:mt-2 [&_li:has(>input)]:list-none [&_li>input]:mr-2 [&_li>input]:align-middle [&_li>input]:accent-neutral-400 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-2 [&_strong]:text-white [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul:has(>li>input)]:pl-0 [&>*:first-child]:mt-0";
 
