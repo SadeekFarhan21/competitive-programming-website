@@ -5,6 +5,8 @@ const links = [
   { href: "/halim-book", label: "Halim Book" },
   { href: "/youkn0wwho", label: "YouKn0wWho" },
   { href: "/atcoder-topicwise", label: "AtCoder" },
+  { href: "/new", label: "New" },
+  { href: "/to-do", label: "To-do" },
 ];
 
 export default function Nav({ current }: { current: string }) {
