@@ -78,6 +78,12 @@ markdown.use({
   },
 });
 
+// Also renders the agent pages (/new, /to-do), which bots write too
+export function renderMarkdown(text: string): string {
+  const body = text.trim();
+  return body ? (markdown.parse(body, { async: false }) as string) : "";
+}
+
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -172,7 +178,7 @@ export function parsePlan(kind: PlanKind, date: string, source: string): Plan {
     focus: str(fm.focus),
     hours,
     problems,
-    notesHtml: body.trim() ? (markdown.parse(body.trim(), { async: false }) as string) : "",
+    notesHtml: renderMarkdown(body),
     warnings,
   };
 }
