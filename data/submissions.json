@@ -27610,5 +27610,25 @@
     "language": "C++",
     "runtimeMs": 80,
     "memoryBytes": null
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796676795,
+    "problem": "1876A - Helmets in Night Light",
+    "verdict": "OK",
+    "ac": true,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 78,
+    "memoryBytes": 0
+  },
+  {
+    "platform": "Codeforces",
+    "epoch": 1796678531,
+    "problem": "1859B - Olya and Game with Arrays",
+    "verdict": "OK",
+    "ac": true,
+    "language": "C++23 (GCC 14-64, msys2)",
+    "runtimeMs": 46,
+    "memoryBytes": 0
   }
 ]
