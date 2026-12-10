@@ -457,12 +457,14 @@ async function fetchKattis() {
         ? `${responseDateKey} ${time}`
         : time;
       const epoch = localDateTimeToEpoch(timestamp.replace(" ", "T"), kattisTimeZone);
-    if (!problem || !time) continue;
+    const id = row.match(/data-submission-id="(\d+)"/i)?.[1];
+    // Every row is keyed by its submission id; rows without one can't be deduplicated.
+    if (!id || !problem || !time) continue;
     if (!Number.isFinite(epoch)) continue;
     const runtimeMatch = text(cell(row, "cpu")).match(/[\d.]+/);
     rows.push({
       platform: "Kattis",
-      id: row.match(/data-submission-id="(\d+)"/i)?.[1] ?? null,
+      id,
       epoch,
       problem,
       ...(slug ? { url: `https://open.kattis.com/problems/${slug}` } : {}),

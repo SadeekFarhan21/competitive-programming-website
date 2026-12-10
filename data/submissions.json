@@ -4466,36 +4466,6 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1663412397,
-    "problem": "Hello World!",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1663412550,
-    "problem": "Echo Echo Echo",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1663412893,
-    "problem": "Aaah!",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "9413659",
     "epoch": 1663426797,
     "problem": "Hello World!",
@@ -7751,56 +7721,6 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1693511476,
-    "problem": "Saving Princess Peach",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1693511664,
-    "problem": "Saving Princess Peach",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1693512319,
-    "problem": "License to Launch",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 40,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1693512802,
-    "problem": "Line Them Up",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1693513112,
-    "problem": "Backspace",
-    "verdict": "Accepted (100)",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 30,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "11536289",
     "epoch": 1693525876,
     "problem": "Saving Princess Peach",
@@ -7936,16 +7856,6 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1694720565,
-    "problem": "Boat Parts",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "11674741",
     "epoch": 1694734965,
     "problem": "Boat Parts",
@@ -7954,56 +7864,6 @@
     "ac": true,
     "language": "C++",
     "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694774535,
-    "problem": "What does the fox say?",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694775066,
-    "problem": "Costume Contest",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694775435,
-    "problem": "Odd Man Out",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 10,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694776485,
-    "problem": "Shopping List",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 540,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694776873,
-    "problem": "Recount",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 130,
     "memoryBytes": null
   },
   {
@@ -8068,70 +7928,10 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1694815971,
-    "problem": "Roll Call",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "11688552",
     "epoch": 1694830371,
     "problem": "Roll Call",
     "url": "https://open.kattis.com/problems/rollcall",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694883369,
-    "problem": "Mixed Fractions",
-    "verdict": "Run-Time Error",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694885455,
-    "problem": "Mixed Fractions",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694886007,
-    "problem": "Flexible Spaces",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694888612,
-    "problem": "Eight Queens",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1694888758,
-    "problem": "Eight Queens",
     "verdict": "Wrong Answer",
     "ac": false,
     "language": "C++",
@@ -8271,16 +8071,6 @@
     "language": "cpp",
     "runtimeMs": 3,
     "memoryBytes": 7759462
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1697747170,
-    "problem": "Weak Vertices",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
   },
   {
     "platform": "Kattis",
@@ -12798,46 +12588,6 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1703084628,
-    "problem": "Another Candies",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 10,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1703084642,
-    "problem": "Another Candies",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 10,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1703084657,
-    "problem": "Another Candies",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 10,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1703084773,
-    "problem": "Mravi",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "12550051",
     "epoch": 1703102628,
     "problem": "Another Candies",
@@ -13413,86 +13163,6 @@
   },
   {
     "platform": "Kattis",
-    "epoch": 1705080279,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705080291,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705080343,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705080457,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705082013,
-    "problem": "ACM Contest Scoring",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705082065,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705082180,
-    "problem": "Saving Princess Peach",
-    "verdict": "Wrong Answer",
-    "ac": false,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705084363,
-    "problem": "What does the fox say?",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
     "id": "12644330",
     "epoch": 1705098279,
     "problem": "Saving Princess Peach",
@@ -13753,46 +13423,6 @@
     "language": "C++17 (GCC 7-32)",
     "runtimeMs": 46,
     "memoryBytes": 2457600
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705647515,
-    "problem": "FizzBuzz",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705647657,
-    "problem": "Curse the Darkness",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 30,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705648909,
-    "problem": "Curse the Darkness",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 30,
-    "memoryBytes": null
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1705648933,
-    "problem": "Curse the Darkness",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 30,
-    "memoryBytes": null
   },
   {
     "platform": "Kattis",
@@ -15311,16 +14941,6 @@
     "language": "C++17 (GCC 7-32)",
     "runtimeMs": 46,
     "memoryBytes": 102400
-  },
-  {
-    "platform": "Kattis",
-    "epoch": 1715072449,
-    "problem": "Magical Cows",
-    "verdict": "Accepted",
-    "ac": true,
-    "language": "C++",
-    "runtimeMs": 0,
-    "memoryBytes": null
   },
   {
     "platform": "Kattis",

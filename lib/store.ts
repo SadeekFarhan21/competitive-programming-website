@@ -84,7 +84,7 @@ async function fetchRecentSubmissions(): Promise<StoredSub[]> {
 let cached: { at: number; subs: Promise<StoredSub[]> } | null = null;
 
 // Supabase holds the full history of the real-time judges (Codeforces, LeetCode,
-// AtCoder; see scripts/sync-supabase.mjs), but only its RECENT_LIMIT newest rows
+// AtCoder, Kattis; see scripts/sync-supabase.mjs), but only its RECENT_LIMIT newest rows
 // are fetched and merged over the bundled JSON, which covers every judge. Rows in
 // both appear once, with the Supabase copy winning. Falls back to the JSON alone when Supabase is unset or down.
 // fresh: skip the cache, e.g. right after the "Refresh now" button's run finishes
