@@ -30,7 +30,7 @@ if (!url || !serviceRoleKey) {
 }
 
 // Refreshed on demand (refresh-data.yml); everything else waits for the nightly run
-const REALTIME_PLATFORMS = new Set(["Codeforces", "LeetCode", "AtCoder"]);
+const REALTIME_PLATFORMS = new Set(["Codeforces", "LeetCode", "AtCoder", "Kattis"]);
 
 const read = (file) => JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
 const submissions = read("submissions.json").filter((s) => REALTIME_PLATFORMS.has(s.platform));
